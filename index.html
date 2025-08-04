@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Redirecting to Secure Destination</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <script>
+    // Self-executing function to avoid polluting global namespace
+    (function() {
+      // Array of destination links
+      const links = [
+        "https://www.profitableratecpm.com/rg4qfg7mv?key=40c746339e90b561af0bb2a3f4172bf6",
+        "https://www.profitableratecpm.com/nqfyw0796?key=cf59e31a2641114fa769aec92dd6b591",
+        "https://www.profitableratecpm.com/uvnkmq8bj?key=209622d5c2a05d51850833ddf4fbd595"
+      ];
+      
+      // Function to get a random link
+      function getRandomLink() {
+        return links[Math.floor(Math.random() * links.length)];
+      }
+      
+      // Function to redirect with delay
+      function redirectWithDelay(url, delay) {
+        setTimeout(() => {
+          window.location.href = url;
+        }, delay);
+      }
+      
+      // Document loaded handler
+      document.addEventListener('DOMContentLoaded', function() {
+        const selectedLink = getRandomLink();
+        redirectWithDelay(selectedLink, 2000); // 2-second delay
+        
+        // Update countdown display
+        let secondsLeft = 2;
+        const countdownElement = document.getElementById('countdown');
+        const interval = setInterval(() => {
+          secondsLeft--;
+          countdownElement.textContent = secondsLeft;
+          if (secondsLeft <= 0) {
+            clearInterval(interval);
+          }
+        }, 1000);
+      });
+    })();
+  </script>
+  <style>
+    :root {
+      --primary-color: #4285f4;
+      --background-color: #f8f9fa;
+      --text-color: #3c4043;
+    }
+    
+    body {
+      font-family: 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      background: var(--background-color);
+      text-align: center;
+      padding-top: 100px;
+      color: var(--text-color);
+      line-height: 1.6;
+      margin: 0;
+    }
+    
+    .container {
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+    
+    h2 {
+      color: var(--primary-color);
+      margin-bottom: 20px;
+    }
+    
+    .spinner {
+      border: 4px solid rgba(0, 0, 0, 0.1);
+      border-radius: 50%;
+      border-top: 4px solid var(--primary-color);
+      width: 40px;
+      height: 40px;
+      animation: spin 1s linear infinite;
+      margin: 20px auto;
+    }
+    
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    
+    .countdown {
+      font-weight: bold;
+      color: var(--primary-color);
+    }
+    
+    .info {
+      font-size: 0.9em;
+      margin-top: 30px;
+      color: #666;
+    }
+    
+    @media (max-width: 480px) {
+      body {
+        padding-top: 50px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Redirecting to Secure Destination</h2>
+    <div class="spinner"></div>
+    <p>Please wait while we securely connect you...</p>
+    <p>Redirecting in <span id="countdown" class="countdown">2</span> seconds</p>
+    <p class="info">If you are not redirected automatically, please check your browser settings or network connection.</p>
+  </div>
+</body>
+</html>
